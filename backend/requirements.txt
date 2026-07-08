@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+yt-dlp
+faster-whisper
+static-ffmpeg
+python-multipart

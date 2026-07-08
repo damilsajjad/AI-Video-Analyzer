@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans — AURA.AI</title>
+    <meta name="description" content="View pricing options for AURA.AI, including our free local v1 server and advanced enterprise plans.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-decorations">
+        <div class="decor-blob blob-1"></div>
+        <div class="decor-blob blob-2"></div>
+        <div class="decor-blob blob-3"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7a2 2 0 0 0-2.45-1.45L16 7V5a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2l4.55 1.45A2 2 0 0 0 23 17V7z"/></svg>
+                </div>
+                <span>AURA<span class="text-gradient">.AI</span></span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="features.html" class="nav-link">Features</a></li>
+                <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
+                <li><a href="use-cases.html" class="nav-link">Use Cases</a></li>
+                <li><a href="pricing.html" class="nav-link active">Pricing</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="faq.html" class="nav-link">FAQ</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="dashboard.html" class="btn btn-primary">
+                    <span>Launch App</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <span class="section-tag">Pricing</span>
+                    <h2 class="section-title">Simple, Transparent <span class="text-gradient">Pricing</span></h2>
+                    <p class="section-subtitle">Select the option that aligns with your transcription demands.</p>
+                </div>
+
+                <!-- Monthly/Yearly Toggle -->
+                <div class="pricing-toggle">
+                    <span class="toggle-label" id="label-monthly" style="color: var(--primary);">Monthly Billing</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="billing-checkbox" onchange="toggleBilling(this)">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label" id="label-yearly" style="color: var(--slate-muted);">Yearly Billing (Save 20%)</span>
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="grid-3" style="align-items: stretch;">
+                    <!-- Plan 1: Local Free -->
+                    <div class="glass-card pricing-card">
+                        <div class="pricing-header">
+                            <h3 class="pricing-tier">Starter (Local)</h3>
+                            <div class="pricing-price">$0</div>
+                            <p style="color: var(--slate-muted); font-size: 0.9rem; margin-top: 10px;">Run on your local hardware</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>100% Free local CPU processing</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>No video duration limit</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Whisper Base/Tiny models</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Local disk data storage only</span>
+                            </li>
+                        </ul>
+                        <a href="dashboard.html" class="btn btn-secondary" style="width: 100%; margin-top: auto;">Launch App</a>
+                    </div>
+
+                    <!-- Plan 2: Pro (Popular) -->
+                    <div class="glass-card pricing-card pricing-popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <div class="pricing-header">
+                            <h3 class="pricing-tier">Pro Cloud</h3>
+                            <div class="pricing-price" id="pro-price">$19<span>/mo</span></div>
+                            <p style="color: var(--slate-muted); font-size: 0.9rem; margin-top: 10px;">Supercharged GPU cloud transcribing</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Ultra-fast cloud GPU processing</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Whisper Large-v3 model accuracy</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Speaker Diarization (Who spoke when)</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>100+ translation languages</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>API access (1,000 mins/mo)</span>
+                            </li>
+                        </ul>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: auto;">Upgrade to Pro</button>
+                    </div>
+
+                    <!-- Plan 3: Enterprise -->
+                    <div class="glass-card pricing-card">
+                        <div class="pricing-header">
+                            <h3 class="pricing-tier">Enterprise</h3>
+                            <div class="pricing-price" id="ent-price">$79<span>/mo</span></div>
+                            <p style="color: var(--slate-muted); font-size: 0.9rem; margin-top: 10px;">For professional agencies & teams</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Unlimited GPU cloud processing</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Custom fine-tuned vocabulary models</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Dedicated team workspaces</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Priority 24/7 technical support</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Uncapped API request integrations</span>
+                            </li>
+                        </ul>
+                        <button class="btn btn-secondary" style="width: 100%; margin-top: auto;">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 7a2 2 0 0 0-2.45-1.45L16 7V5a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2l4.55 1.45A2 2 0 0 0 23 17V7z"/></svg>
+                        </div>
+                        <span>AURA<span class="text-gradient">.AI</span></span>
+                    </a>
+                    <p class="footer-brand-text">Premium AI transcription and video insights tool built to maximize creators' productivity.</p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="features.html" class="footer-link">Features</a></li>
+                        <li><a href="how-it-works.html" class="footer-link">How It Works</a></li>
+                        <li><a href="pricing.html" class="footer-link">Pricing</a></li>
+                        <li><a href="dashboard.html" class="footer-link">Launch App</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html" class="footer-link">About Us</a></li>
+                        <li><a href="use-cases.html" class="footer-link">Use Cases</a></li>
+                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="faq.html" class="footer-link">FAQ</a></li>
+                        <li><a href="#" class="footer-link">Documentation</a></li>
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AURA.AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleBilling(checkbox) {
+            const labelMonthly = document.getElementById('label-monthly');
+            const labelYearly = document.getElementById('label-yearly');
+            
+            const proPrice = document.getElementById('pro-price');
+            const entPrice = document.getElementById('ent-price');
+            
+            if (checkbox.checked) {
+                // Yearly
+                labelMonthly.style.color = 'var(--slate-muted)';
+                labelYearly.style.color = 'var(--primary)';
+                
+                proPrice.innerHTML = '$15<span>/mo</span>';
+                entPrice.innerHTML = '$63<span>/mo</span>';
+            } else {
+                // Monthly
+                labelMonthly.style.color = 'var(--primary)';
+                labelYearly.style.color = 'var(--slate-muted)';
+                
+                proPrice.innerHTML = '$19<span>/mo</span>';
+                entPrice.innerHTML = '$79<span>/mo</span>';
+            }
+        }
+    </script>
+</body>
+</html>

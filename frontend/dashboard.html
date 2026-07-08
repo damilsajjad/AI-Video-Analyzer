@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — AURA.AI</title>
+    <meta name="description" content="Access the AURA.AI speech-to-text analyzer workspace. Submit video URLs or upload files.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-decorations">
+        <div class="decor-blob blob-1"></div>
+        <div class="decor-blob blob-2"></div>
+        <div class="decor-blob blob-3"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7a2 2 0 0 0-2.45-1.45L16 7V5a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2l4.55 1.45A2 2 0 0 0 23 17V7z"/></svg>
+                </div>
+                <span>AURA<span class="text-gradient">.AI</span></span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="features.html" class="nav-link">Features</a></li>
+                <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
+                <li><a href="use-cases.html" class="nav-link">Use Cases</a></li>
+                <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="faq.html" class="nav-link">FAQ</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="dashboard.html" class="btn btn-primary">
+                    <span>Dashboard</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-link active" onclick="switchSidebarTab(this, 'workspace')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                    <span>Workspace</span>
+                </li>
+                <li class="sidebar-link" onclick="switchSidebarTab(this, 'history')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Job History</span>
+                </li>
+                <li class="sidebar-link" onclick="switchSidebarTab(this, 'settings')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </li>
+            </ul>
+
+            <div style="font-size: 0.8rem; color: var(--slate-muted); text-align: center;">
+                <div>Connected to Local API</div>
+                <div style="font-weight: 700; margin-top: 4px;" id="api-status-badge">● Online</div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard View -->
+        <main class="dashboard-main">
+            <!-- Header Status -->
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="font-size: 2rem;">Analysis <span class="text-gradient">Workspace</span></h1>
+                    <p style="color: var(--slate-muted); font-size: 0.95rem;">Submit media to run automated transcripts in the background.</p>
+                </div>
+            </div>
+
+            <!-- Panel 1: Workspace -->
+            <div id="panel-workspace" class="tab-content active">
+                <div class="glass-card dashboard-card">
+                    <!-- Tabs for URL / Upload -->
+                    <div class="dashboard-input-tabs">
+                        <button class="input-tab-btn active" onclick="switchInputTab(event, 'input-url')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            <span>Video URL</span>
+                        </button>
+                        <button class="input-tab-btn" onclick="switchInputTab(event, 'input-file')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                            <span>File Upload</span>
+                        </button>
+                    </div>
+
+                    <!-- URL input tab panel -->
+                    <div id="input-url" class="tab-content active">
+                        <div style="margin-bottom: 24px;">
+                            <label class="form-label" for="url-field">Video URL</label>
+                            <div class="url-input-wrapper" style="margin-top: 8px;">
+                                <input type="text" id="url-field" class="form-input" placeholder="https://youtu.be/... or https://www.youtube.com/watch?v=..." style="flex: 1;">
+                                <button class="btn btn-primary" onclick="submitUrlJob()">
+                                    <span>Analyze</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </button>
+                            </div>
+                            <span style="font-size: 0.8rem; color: var(--slate-muted); display: block; margin-top: 8px;">Supports YouTube, Vimeo, and any direct video URL (e.g. youtu.be/... or youtube.com/watch?v=...).</span>
+                        </div>
+                    </div>
+
+                    <!-- File upload tab panel -->
+                    <div id="input-file" class="tab-content">
+                        <div style="margin-bottom: 24px;">
+                            <div class="dropzone" id="file-dropzone" onclick="triggerFileInput()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                                <div class="dropzone-icon">📥</div>
+                                <h4 style="margin-bottom: 6px;">Select Video File</h4>
+                                <p style="font-size: 0.85rem; color: var(--slate-muted);">Drag and drop video files here, or click to browse local files.</p>
+                                <span style="font-size: 0.75rem; color: var(--slate-muted); display: block; margin-top: 10px;">Max size: 100MB (MP4, MKV, AVI, MOV)</span>
+                                <input type="file" id="file-input-field" style="display: none;" onchange="handleFileSelected(event)" accept="video/*">
+                            </div>
+                            <!-- Selected file feedback block -->
+                            <div id="selected-file-block" style="display: none; justify-content: space-between; align-items: center; background: rgba(14, 165, 233, 0.05); padding: 15px 20px; border-radius: var(--radius-md); margin-top: 15px; border: 1px solid rgba(14, 165, 233, 0.1);">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="font-size: 1.5rem;">🎥</span>
+                                    <div>
+                                        <div id="selected-filename" style="font-weight: 600; font-size: 0.95rem;">video.mp4</div>
+                                        <div id="selected-filesize" style="font-size: 0.8rem; color: var(--slate-muted);">12.5 MB</div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="clearSelectedFile()">Cancel</button>
+                                    <button class="btn btn-primary" style="padding: 6px 18px; font-size: 0.8rem;" onclick="submitFileJob()">Upload & Process</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Processing / Loading state panel -->
+                <div class="glass-card dashboard-card" id="processing-panel" style="display: none; margin-top: 30px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                        <div>
+                            <h3 id="processing-status-title">Analyzing Media...</h3>
+                            <p id="processing-status-desc" style="color: var(--slate-muted); font-size: 0.9rem;">Your request is queueing. Heavy computation is dispatching on CPU.</p>
+                        </div>
+                        <div id="processing-badge" style="background: rgba(14, 165, 233, 0.1); color: var(--primary); padding: 6px 14px; border-radius: var(--radius-full); font-size: 0.8rem; font-weight: 700;">
+                            Status: Active
+                        </div>
+                    </div>
+
+                    <!-- Stepper Stepper Component -->
+                    <div class="stepper">
+                        <div class="stepper-progress" id="stepper-progress-bar"></div>
+                        <div class="step-node active" id="step-node-1">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Download</div>
+                        </div>
+                        <div class="step-node" id="step-node-2">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">Audio</div>
+                        </div>
+                        <div class="step-node" id="step-node-3">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Whisper</div>
+                        </div>
+                        <div class="step-node" id="step-node-4">
+                            <div class="step-circle">4</div>
+                            <div class="step-label">Complete</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transcript result panel -->
+                <div class="glass-card dashboard-card" id="result-panel" style="display: none; margin-top: 30px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 15px;">
+                        <div>
+                            <h3 style="font-size: 1.5rem;" class="text-gradient">Analysis Complete</h3>
+                            <p style="color: var(--slate-muted); font-size: 0.9rem;" id="result-job-meta">Job ID: ...</p>
+                        </div>
+                        <!-- Local search inside transcript -->
+                        <div style="display: flex; gap: 10px; width: 100%; max-width: 320px; margin-left: auto;">
+                            <input type="text" id="transcript-search" class="form-input" placeholder="Search transcript..." style="padding: 8px 15px; font-size: 0.9rem;" oninput="searchTranscript(this.value)">
+                        </div>
+                    </div>
+
+                    <!-- Transcript scrollable textbox -->
+                    <div class="transcript-box" id="transcript-container">
+                        Your text transcript will render here...
+                    </div>
+
+                    <div class="transcript-actions">
+                        <button class="btn btn-secondary" onclick="copyTranscriptToClipboard()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span id="copy-btn-label">Copy Clipboard</span>
+                        </button>
+                        <button class="btn btn-primary" onclick="downloadTranscriptFile()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                            <span>Download .TXT</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 2: Job History -->
+            <div id="panel-history" class="tab-content">
+                <div class="glass-card dashboard-card">
+                    <h3 style="margin-bottom: 10px;">Analysis History</h3>
+                    <p style="color: var(--slate-muted); margin-bottom: 25px;">Review details and download transcripts from previous runs in this browser session.</p>
+                    
+                    <div id="history-empty" style="text-align: center; padding: 40px 20px;">
+                        <span style="font-size: 3rem; display: block; margin-bottom: 15px;">📂</span>
+                        <h4 style="color: var(--slate-text);">No Jobs Found</h4>
+                        <p style="font-size: 0.9rem; color: var(--slate-muted); max-width: 300px; margin: 8px auto 0 auto;">Completed transcription jobs in this session will list here for export.</p>
+                    </div>
+
+                    <!-- History List Container -->
+                    <div id="history-list" style="display: none; flex-direction: column; gap: 15px;">
+                        <!-- JS renders items here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 3: Settings -->
+            <div id="panel-settings" class="tab-content">
+                <div class="glass-card dashboard-card">
+                    <h3 style="margin-bottom: 10px;">Application Settings</h3>
+                    <p style="color: var(--slate-muted); margin-bottom: 30px;">Manage configuration variables for the local processing nodes.</p>
+
+                    <div style="display: flex; flex-direction: column; gap: 24px; max-width: 600px;">
+                        <div class="form-group">
+                            <label class="form-label" for="settings-model">Whisper Model Size</label>
+                            <select id="settings-model" class="form-input" style="padding: 12px; background: white;">
+                                <option value="tiny">Tiny (Fastest, ~75MB RAM)</option>
+                                <option value="base" selected>Base (Recommended, ~140MB RAM)</option>
+                                <option value="small">Small (Highly Accurate, ~460MB RAM)</option>
+                                <option value="medium">Medium (Professional, ~1.5GB RAM)</option>
+                            </select>
+                            <span style="font-size: 0.8rem; color: var(--slate-muted); margin-top: 4px;">Larger model configurations require substantial RAM and increase background transcription time.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="settings-language">Default Language</label>
+                            <select id="settings-language" class="form-input" style="padding: 12px; background: white;">
+                                <option value="auto" selected>Auto-Detect Language</option>
+                                <option value="en">English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                                <option value="it">Italian</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="settings-endpoint">Backend Connection URI</label>
+                            <input type="text" id="settings-endpoint" class="form-input" value="http://localhost:8000">
+                        </div>
+
+                        <button class="btn btn-primary" onclick="saveSettings()" style="align-self: flex-start;">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                <p>&copy; 2026 AURA.AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
